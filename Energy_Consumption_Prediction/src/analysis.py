@@ -83,13 +83,22 @@ from sklearn.compose import ColumnTransformer
 # %%
 preprocessing = ColumnTransformer(
     transformers=[
-        ("cat", OneHotEncoder(sparse_output=False, handle_unknown="ignore"), ["Building Type", "Day of Week"])
+        ("cat", OneHotEncoder(sparse_output=False, handle_unknown="ignore", drop="first"), ["Building Type", "Day of Week"])
     ],
         remainder="passthrough",
         verbose_feature_names_out=False
 )
+# %%[markdown]
+# # Criação Pipeline V1
+# * Pipeline para o modelo de regressão Linear para base bruta, somente com a transformação
+#       OneHotEncoder
 # %%
-preprocessing.set_output(transform="pandas")
+from sklearn.pipeline import make_pipeline
+from sklearn.linear_model import LinearRegression
+#%%
+lin_reg = make_pipeline(
+    preprocessing, LinearRegression()
+)
 # %%
 train_label = train_df["Energy Consumption"].copy()
 train_df = train_df.drop("Energy Consumption", axis=1)
