@@ -88,6 +88,7 @@ preprocessing = ColumnTransformer(
         remainder="passthrough",
         verbose_feature_names_out=False
 )
+preprocessing.set_output(transform="pandas")
 # %%[markdown]
 # # Criação Pipeline V1
 # * Pipeline para o modelo de regressão Linear para base bruta, somente com a transformação
@@ -99,12 +100,23 @@ from sklearn.linear_model import LinearRegression
 lin_reg = make_pipeline(
     preprocessing, LinearRegression()
 )
+# %%[markdown]
+# # Treino e validação com conjunto de treinamento.
 # %%
+# Separando os alvos dos preditores 
 train_label = train_df["Energy Consumption"].copy()
 train_df = train_df.drop("Energy Consumption", axis=1)
-train_df_processed = preprocessing.fit_transform(train_df)
+# %%[markdown]
+# # Treinamento do modelo 
+# ## Modelo N1
+# Esse modelo recebe todas as colunas da base de dados de treinamento
 # %%
-train_df_processed.head()
+model_lin_reg_n1 = lin_reg.fit(train_df, train_label)
+# %%
+train_prediction_n1 = model_lin_reg_n1.predict(train_df)
+# %%
+print(f"Valores previstos \n{train_prediction_n1[:5].round(2)}")
+print(f"Valores originais \n{train_label[:5].values}")
 # %%[markdown]
 # # Treinamento do modelo
 # %%[markdown]
