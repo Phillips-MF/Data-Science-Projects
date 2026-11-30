@@ -119,79 +119,57 @@ print(f"Valores previstos \n{train_prediction_n1[:5].round(2)}")
 print(f"Valores originais \n{train_label[:5].values}")
 # %%[markdown]
 # # Treinamento do modelo
-# %%[markdown]
-# ## Modelo n 1
-# Esse modelo terá todos os dados da base treinamento
-# %%
-# Separando os alvos dos preditores
-# %%
-from sklearn.linear_model import LinearRegression
-# %%
-lin_reg = LinearRegression()
-# %%
-lin_reg.fit(train_df_processed, train_label)
-# %%
-train_predictions = lin_reg.predict(train_df_processed)
-# %%
-print(type(train_predictions))
-print(f"Valores previstos \n{train_predictions[:5].round(2)}")
-print(f"Valores originais \n{train_label.iloc[:5].values}")
-# %%[markdown]
-# ## Avaliação do modelo N1
+# %%[markdown]  
+# # Avaliação do modelo N1
 # %%
 from sklearn.metrics import mean_squared_error
 # %%
-lin_mse = mean_squared_error(train_label, train_predictions)
+lin_mse = mean_squared_error(train_label, train_prediction_n1)
 # %%
 print(f"Erro médio quadrático {lin_mse}")
 # %%[markdown]
 # ## Modelo n2 
 # Para esse modelo será retirada a coluna Average Temperature.
 # %%
-train_2 = train_df_processed.drop("Average Temperature", axis=1)
+train_df_2 = train_df.drop("Average Temperature", axis=1)
 # %%
-train_2.head()
+train_df_2.head()
 # %%
-lin_reg_2 = LinearRegression()
+model_lin_reg_n2 = lin_reg.fit(train_df_2, train_label)
 # %%
-lin_reg_2.fit(train_2, train_label)
+train_prediction_n2 = model_lin_reg_n2.predict(train_df_2)
 # %%
-train_2_predictions = lin_reg_2.predict(train_2)
-# %%
-print(f"Valores previstos \n{train_2_predictions[:5].round(2)}")
+print(f"Valores previstos \n{train_prediction_n2[:5].round(2)}")
 print(f"Valores originais \n{train_label.iloc[:5].values}")
 # %%[markdown]
 # ## Avaliação modelo N2
 # %%
-lin_2_mse = mean_squared_error(train_label, train_2_predictions)
+lin_2_mse = mean_squared_error(train_label, train_prediction_n2)
 # %%
 print(f"Erro médio quadrático {lin_2_mse}")
 # %%[markdown]
 # # Testando os modelos com dados de teste
 # %%
-test_df
+test_df.head()
 # %%
 test = test_df.drop("Energy Consumption", axis=1)
-test_label = test_df["Energy Consumption"].copy()
-test_df_preprocessed = preprocessing.transform(test)
-# %%
-test_df_preprocessed.head()
+test_label = test_df["Energy Consumption"].copy() 
 # %%
 #Modelo 1
-test_predictions = lin_reg.predict(test_df_preprocessed)
 # %%
-# Modelo 2
-test_df_preprocessed
+test_prediction_n1 = model_lin_reg_n1.predict(test)
+# %%[markdown]
+# # Modelo 2
 # %%
-test_df_preprocessed_2 = test_df_preprocessed.drop("Average Temperature", axis=1)
+test_n2 = test.drop("Average Temperature", axis = 1)
 # %%
-test_predictions_2 = lin_reg_2.predict(test_df_preprocessed_2)
+test_prediction_n2 = model_lin_reg_n2.predict(test_n2)
 # %%[markdown]
 # # Avaliação do modelo n1 em testes
 # %%
-test_results = mean_squared_error(test_label, test_predictions)
+test_results = mean_squared_error(test_label, test_prediction_n1)
 print(f"Resultado do modelo de regressão linear número 1 {test_results}")
 # %%
-test_results_2 = mean_squared_error(test_label, test_predictions_2)
+test_results_2 = mean_squared_error(test_label, test_prediction_n2)
 print(f"Resultados do modelo de regressão linear número 2 {test_results_2}")
 # %%
