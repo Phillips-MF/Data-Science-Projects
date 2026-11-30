@@ -165,11 +165,15 @@ test_n2 = test.drop("Average Temperature", axis = 1)
 # %%
 test_prediction_n2 = model_lin_reg_n2.predict(test_n2)
 # %%[markdown]
-# # Avaliação do modelo n1 em testes
+# # Avaliação dos modelos em testes
 # %%
+print(f"Valor previsto no modelo 1: \n{test_prediction_n1[:5].round(2)}")
+print(f"Valor original: \n{test_label.iloc[:5].values.round(2)}")
 test_results = mean_squared_error(test_label, test_prediction_n1)
 print(f"Resultado do modelo de regressão linear número 1 {test_results}")
 # %%
+print(f"Valor previsto no modelo 2: \n{test_prediction_n2[:5].round(2)}")
+print(f"Valor original: \n{test_label.iloc[:5].values.round(2)}")
 test_results_2 = mean_squared_error(test_label, test_prediction_n2)
 print(f"Resultados do modelo de regressão linear número 2 {test_results_2}")
 # %%
