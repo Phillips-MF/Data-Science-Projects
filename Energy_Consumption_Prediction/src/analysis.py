@@ -100,6 +100,9 @@ from sklearn.linear_model import LinearRegression
 lin_reg = make_pipeline(
     preprocessing, LinearRegression()
 )
+from sklearn.base import clone
+lin_reg_v1 = clone(lin_reg)
+lin_reg_v2 = clone(lin_reg)
 # %%[markdown]
 # # Treino e validação com conjunto de treinamento.
 # %%
@@ -111,7 +114,7 @@ train_df = train_df.drop("Energy Consumption", axis=1)
 # ## Modelo N1
 # Esse modelo recebe todas as colunas da base de dados de treinamento
 # %%
-model_lin_reg_n1 = lin_reg.fit(train_df, train_label)
+model_lin_reg_n1 = ws.fit(train_df, train_label)
 # %%
 train_prediction_n1 = model_lin_reg_n1.predict(train_df)
 # %%
