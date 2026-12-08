@@ -5,6 +5,7 @@
 # # Preparando o ambiente
 # %%
 from pathlib import Path
+import random
 # %%
 ROOT = Path(__file__).resolve().parent.parent
 # %%[markdown]
@@ -179,4 +180,24 @@ print(f"Valor previsto no modelo 2: \n{test_prediction_n2[:5].round(2)}")
 print(f"Valor original: \n{test_label.iloc[:5].values.round(2)}")
 test_results_2 = mean_squared_error(test_label, test_prediction_n2)
 print(f"Resultados do modelo de regressão linear número 2 {test_results_2}")
+# %%[markdown]
+# # Modelo Decision Tree
+# %%
+from sklearn.tree import DecisionTreeRegressor
+# %%
+dec_tree = make_pipeline(
+    preprocessing, DecisionTreeRegressor(random_state=42, max_depth=14)
+)
+# %%[markdown]
+# # Treino do Decision Tree
+# %%
+model_dec_tree_1 = dec_tree.fit(train_df, train_label)
+# %%
+model_dec_tree_1_prediction = model_dec_tree_1.predict(train_df)
+# %%
+print(f"Dados originais: \n{train_label[:5].values}")
+print(f"Dados previstos: \n{model_dec_tree_1_prediction[:5].round(2)}")
+# %%
+lin_mse_dec_tree = mean_squared_error(train_label, model_dec_tree_1_prediction)
+print(f"Erro medio quadratico: {lin_mse_dec_tree}")
 # %%
