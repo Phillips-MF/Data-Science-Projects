@@ -114,7 +114,7 @@ train_df = train_df.drop("Energy Consumption", axis=1)
 # ## Modelo N1
 # Esse modelo recebe todas as colunas da base de dados de treinamento
 # %%
-model_lin_reg_n1 = ws.fit(train_df, train_label)
+model_lin_reg_n1 = lin_reg_v1.fit(train_df, train_label)
 # %%
 train_prediction_n1 = model_lin_reg_n1.predict(train_df)
 # %%
@@ -138,7 +138,7 @@ train_df_2 = train_df.drop("Average Temperature", axis=1)
 # %%
 train_df_2.head()
 # %%
-model_lin_reg_n2 = lin_reg.fit(train_df_2, train_label)
+model_lin_reg_n2 = lin_reg_v2.fit(train_df_2, train_label)
 # %%
 train_prediction_n2 = model_lin_reg_n2.predict(train_df_2)
 # %%
