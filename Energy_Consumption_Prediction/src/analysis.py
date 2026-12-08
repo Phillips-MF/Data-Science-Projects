@@ -188,10 +188,12 @@ from sklearn.tree import DecisionTreeRegressor
 dec_tree = make_pipeline(
     preprocessing, DecisionTreeRegressor(random_state=42, max_depth=14)
 )
+dec_tree_1 = clone(dec_tree)
+dec_tree_2 = clone(dec_tree)
 # %%[markdown]
-# # Treino do Decision Tree
+# # Treino do Decision Tree com modelo de base 1
 # %%
-model_dec_tree_1 = dec_tree.fit(train_df, train_label)
+model_dec_tree_1 = dec_tree_1.fit(train_df, train_label)
 # %%
 model_dec_tree_1_prediction = model_dec_tree_1.predict(train_df)
 # %%
@@ -200,4 +202,3 @@ print(f"Dados previstos: \n{model_dec_tree_1_prediction[:5].round(2)}")
 # %%
 lin_mse_dec_tree = mean_squared_error(train_label, model_dec_tree_1_prediction)
 print(f"Erro medio quadratico: {lin_mse_dec_tree}")
-# %%
