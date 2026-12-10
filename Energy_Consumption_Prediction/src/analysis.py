@@ -205,3 +205,12 @@ print(f"Erro medio quadratico: {lin_mse_dec_tree}")
 # %%[markdown]
 # # Treino de Decision Tree com modelo de base 2
 # %%
+model_dec_tree_2 = dec_tree_2.fit(train_df_2, train_label)
+model_dec_tree_2_prediction = model_dec_tree_2.predict(train_df_2)
+# %%
+print(f"Dados originais: \n{train_label.iloc[:5].values}")
+print(f"Dados previstos: \n{model_dec_tree_2_prediction[:5]}")
+# %%
+mse_dec_tree_2 = mean_squared_error(train_label, model_dec_tree_2_prediction)
+print(f"Erro medio quadratico: {mse_dec_tree_2}")
+# %%
