@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # %%
 train_path = ROOT / "data/train_energy_data.csv"
 test_path = ROOT / "data/test_energy_data.csv"
+from numpy import mean
 import pandas as pd
 train_df = pd.read_csv(train_path, header=0)
 test_df = pd.read_csv(test_path, header=0)
@@ -213,4 +214,19 @@ print(f"Dados previstos: \n{model_dec_tree_2_prediction[:5]}")
 # %%
 mse_dec_tree_2 = mean_squared_error(train_label, model_dec_tree_2_prediction)
 print(f"Erro medio quadratico: {mse_dec_tree_2}")
+# %%[markdown]
+# # Validacao com conjunto de teste
+# ## Modelo de arvore de decisao 1
+# %%
+model_dec_tree_1_test_prediction = model_dec_tree_1.predict(test)
+print(f"Dados originais {test_label.iloc[:5].values}")
+print(f"Dados previstos {model_dec_tree_1_test_prediction[:5]}")
+mse_dec_tree_1_test = mean_squared_error(test_label, model_dec_tree_1_test_prediction)
+print(f"Erro medio quadratico \n{mse_dec_tree_1_test}")
+# %%
+model_dec_tree_2_test_prediction = model_dec_tree_2.predict(test_n2)
+print(f"Dados originais {test_label.iloc[:5].values}")
+print(f"Dados previsto {model_dec_tree_2_test_prediction[:5]}")
+mse_dec_tree_2_test = mean_squared_error(test_label, model_dec_tree_2_test_prediction)
+print(f"Erro medio quadratico {mse_dec_tree_2_test}")
 # %%
